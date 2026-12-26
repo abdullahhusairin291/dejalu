@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ui } from "@/data/data";
-import { whenIdle } from "@/lib/idle";
+import { whenCalm, whenIdle } from "@/lib/idle";
 
 type Props = { src: string; title: string };
 
@@ -14,13 +14,20 @@ export function MapFrame({ src, title }: Props) {
   useEffect(() => {
     const show = () => setNear(true);
     const cancelIdle = whenIdle(show);
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && show(), {
-      rootMargin: "800px",
-    });
+    let cancelCalm = () => {};
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        cancelCalm = whenCalm(show);
+        observer.disconnect();
+      },
+      { rootMargin: "800px" },
+    );
     if (root.current) observer.observe(root.current);
     return () => {
       observer.disconnect();
       cancelIdle();
+      cancelCalm();
     };
   }, []);
 

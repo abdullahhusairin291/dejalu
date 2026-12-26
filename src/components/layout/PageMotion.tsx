@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { whenIdle } from "@/lib/idle";
+import { glideTo, isTouch, setGliding, whenIdle } from "@/lib/idle";
 
 // data-parallax: jarak geser dalam persen tinggi layar.
 // data-lapis: foto hero, bergeser halus mengikuti mouse supaya terpisah dari tulisan.
@@ -173,13 +173,20 @@ export function PageMotion() {
             parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
             parseFloat(getComputedStyle(target).scrollMarginTop);
           const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - (inset || 0));
-          const screens = Math.abs(top - window.scrollY) / window.innerHeight;
-          gsap.to(window, {
-            scrollTo: { y: top, autoKill: true },
-            duration: gsap.utils.clamp(0.8, 1.7, 0.7 + screens * 0.25),
-            ease: "sine.inOut",
-            overwrite: true,
-          });
+          if (isTouch()) {
+            glideTo(top);
+          } else {
+            const screens = Math.abs(top - window.scrollY) / window.innerHeight;
+            gsap.to(window, {
+              scrollTo: { y: top, autoKill: true, onAutoKill: () => setGliding(false) },
+              duration: gsap.utils.clamp(0.8, 1.7, 0.7 + screens * 0.25),
+              ease: "sine.inOut",
+              overwrite: true,
+              onStart: () => setGliding(true),
+              onComplete: () => setGliding(false),
+              onInterrupt: () => setGliding(false),
+            });
+          }
           window.history.pushState(null, "", link.hash);
           target.tabIndex = -1;
           target.focus({ preventScroll: true });

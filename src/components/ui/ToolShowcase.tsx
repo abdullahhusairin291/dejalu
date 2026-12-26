@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import type { ToolMotion } from "@/components/three/ToolScene";
 import { type Photo, tools, ui } from "@/data/data";
-import { whenIdle } from "@/lib/idle";
+import { whenCalm, whenIdle } from "@/lib/idle";
 import { ImageSlot } from "./ImageSlot";
 
 const ToolScene = dynamic(() => import("@/components/three/ToolScene"), { ssr: false });
@@ -45,10 +45,11 @@ export function ToolShowcase({ fallback }: { fallback?: Photo }) {
     still.addEventListener("change", decide);
     // Three.js disiapkan saat halaman senggang supaya gulir tidak tersendat, atau lebih cepat bila petaknya sudah dekat.
     const cancelIdle = whenIdle(prepare);
+    let cancelCalm = () => {};
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        prepare();
+        cancelCalm = whenCalm(prepare);
         observer.disconnect();
       },
       { rootMargin: "600px" },
@@ -58,6 +59,7 @@ export function ToolShowcase({ fallback }: { fallback?: Photo }) {
       still.removeEventListener("change", decide);
       observer.disconnect();
       cancelIdle();
+      cancelCalm();
     };
   }, []);
 
