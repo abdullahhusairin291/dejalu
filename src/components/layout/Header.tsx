@@ -6,7 +6,7 @@ export function Header() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-2 z-50 md:top-4">
       <div data-awal="turun" className="relative mx-auto w-full max-w-[90rem] px-2 md:px-10 lg:px-16">
-        <div className="pointer-events-auto flex h-14 items-center justify-between gap-1 rounded-full border border-putih/20 bg-kaca/65 px-4 backdrop-blur-xl md:h-16 md:px-8">
+        <div className="pointer-events-auto flex h-14 items-center justify-between gap-1 rounded-full border border-putih/20 bg-kaca/80 px-4 backdrop-blur-xl md:h-16 md:px-8">
           <a href="#hero" className="flex min-h-11 min-w-11 items-center font-display text-xl">
             {site.logo ? (
               <Image

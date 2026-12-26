@@ -1,10 +1,19 @@
+import { BarberStripe } from "@/components/ui/BarberStripe";
 import { GalleryCarousel } from "@/components/ui/GalleryCarousel";
 import { gallery, ui } from "@/data/data";
+import { withBlur } from "@/lib/blur";
 
-export function Gallery() {
+export async function Gallery() {
+  const photos = await Promise.all(gallery.map(withBlur));
+
   return (
-    <section id="gallery" className="overflow-x-clip pb-20 md:pb-24">
-      <div className="wadah">
+    <section id="gallery" className="relative -scroll-mt-[5.5rem] overflow-clip bg-marun-tua jahitan pt-[5.5rem] pb-16 md:pb-20">
+      <BarberStripe />
+      <div
+        aria-hidden="true"
+        className="cahaya pointer-events-none absolute top-1/2 left-1/2 h-[120%] w-[180vw] -translate-1/2 md:w-[90vw]"
+      />
+      <div className="wadah relative">
         <h2
           id="gallery-title"
           data-judul
@@ -13,7 +22,7 @@ export function Gallery() {
           {ui.galleryTitle}
         </h2>
       </div>
-      <GalleryCarousel photos={gallery} labelledBy="gallery-title" />
+      <GalleryCarousel photos={photos} labelledBy="gallery-title" />
     </section>
   );
 }

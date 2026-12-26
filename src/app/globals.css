@@ -77,6 +77,21 @@
   background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABACAYAAADbER1AAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAk0lEQVQY0xXEIY+BAQAA0K9c4CuKIinKFUlRlEuKokjKFUVSFElRFElRLjBm7Ha3u9ndmDFjzJgx/4b3wgvCSDQInr0oVExxJZRUSq9KK6OscnpTXgUVVVJZ76qoqprqaqipltrqqKuePtTXQEONNNZEU33qS9/60a9m+tO/5lpoqZXW2mirnfY66KiTzrroqpvuDyBWKak0bud9AAAAAElFTkSuQmCC") 0 0 / 100% 100% no-repeat;
 }
 
+/* Jahitan wajik dari sandaran kursi cukur di foto hero, hanya di bagian marun. */
+@utility jahitan {
+  background-image: url("/tekstur/jahitan.svg");
+}
+
+/* Garis miring tiang barber, membuka tiap bagian marun. */
+@utility tiang {
+  background: url("/tekstur/tiang.svg") 0 0 / auto 100% repeat-x;
+}
+
+/* Cahaya lampu di belakang foto galeri. Berupa gambar karena gradasi CSS menyendat gulir di GPU laptop. */
+@utility cahaya {
+  background: url("/tekstur/cahaya.png") center / 100% 100% no-repeat;
+}
+
 @utility tanpa-scrollbar {
   scrollbar-width: none;
 }

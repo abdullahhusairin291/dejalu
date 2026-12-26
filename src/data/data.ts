@@ -7,7 +7,8 @@ export type Service = {
 };
 // position: bagian foto yang dipertahankan saat terpotong, contoh "75% center".
 // title: judul pendek di atas foto galeri.
-export type Photo = { src: string; alt: string; title?: string; position?: string };
+// blur: dibuat otomatis saat build, tidak perlu diisi.
+export type Photo = { src: string; alt: string; title?: string; position?: string; blur?: string };
 
 export const site = {
   name: "De'jalu Barbershop",

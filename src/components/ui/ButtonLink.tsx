@@ -1,12 +1,12 @@
 type Props = {
   href: string;
-  variant: "terang" | "garis" | "marun" | "kaca";
+  variant: "hitam" | "garis" | "marun" | "kaca";
   className?: string;
   children: React.ReactNode;
 };
 
 const variants = {
-  terang: "border-putih bg-putih text-hitam hover:border-perak hover:bg-perak",
+  hitam: "border-hitam bg-hitam text-putih hover:border-kaca hover:bg-kaca",
   garis: "border-putih bg-hitam text-putih hover:bg-putih hover:text-hitam",
   kaca: "border-putih/40 bg-putih/10 text-putih hover:border-putih hover:bg-putih/20",
   marun: "border-marun bg-marun text-putih hover:border-marun-tua hover:bg-marun-tua",

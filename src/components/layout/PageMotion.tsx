@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { glideTo, isTouch, setGliding, whenIdle } from "@/lib/idle";
 
+// data-tiang: garis tiang barber yang bergeser mengikuti gulir, diam saat gulir berhenti.
 // data-parallax: jarak geser dalam persen tinggi layar.
 // data-lapis: foto hero, bergeser halus mengikuti mouse supaya terpisah dari tulisan.
 // Isi layar pertama (data-awal) digerakkan CSS di globals.css supaya tidak menunggu JavaScript.
@@ -70,6 +71,18 @@ export function PageMotion() {
           window.addEventListener("pointermove", move, { passive: true });
           cleanup = () => window.removeEventListener("pointermove", move);
         }
+
+        gsap.utils.toArray<HTMLElement>("[data-tiang]").forEach((stripe) => {
+          gsap.fromTo(
+            stripe,
+            { x: -224 },
+            {
+              x: 0,
+              ease: "none",
+              scrollTrigger: { trigger: stripe, start: "top bottom", end: "top top-=400", scrub: 0.4 },
+            },
+          );
+        });
 
         gsap.utils.toArray<HTMLElement>("[data-buka]").forEach((el) => {
           gsap.from(el, {

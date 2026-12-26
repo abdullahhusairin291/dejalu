@@ -1,11 +1,15 @@
 import Image from "next/image";
+import { BarberStripe } from "@/components/ui/BarberStripe";
 import { about, ui } from "@/data/data";
+import { withBlur } from "@/lib/blur";
+import { photoStyle } from "@/lib/photo";
 
-export function About() {
-  const { image, detail } = about;
+export async function About() {
+  const [image, detail] = await Promise.all([about.image, about.detail].map(withBlur));
 
   return (
-    <section id="about" className="-scroll-mt-[5.5rem] overflow-clip bg-marun">
+    <section id="about" className="-scroll-mt-[5.5rem] overflow-clip relative bg-marun jahitan">
+      <BarberStripe />
       <div className="wadah grid gap-12 py-20 md:grid-cols-2 md:items-center md:gap-10 md:py-24 lg:gap-20">
         <div data-masuk>
           <h2 data-judul className="font-display text-5xl leading-none lg:text-7xl">{about.title}</h2>
@@ -23,7 +27,7 @@ export function About() {
                   alt={image.alt}
                   fill
                   sizes="(min-width: 768px) 80vw, 130vw"
-                  style={{ objectPosition: image.position }}
+                  style={photoStyle(image)}
                   className="object-cover"
                 />
               </div>
@@ -42,7 +46,7 @@ export function About() {
                 alt={detail.alt}
                 fill
                 sizes="(min-width: 768px) 35vw, 70vw"
-                style={{ objectPosition: detail.position }}
+                style={photoStyle(detail)}
                 className="object-cover brightness-[0.88]"
               />
             </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { type Photo, ui } from "@/data/data";
+import { photoStyle } from "@/lib/photo";
 
 type Props = { photo: Photo; className?: string; sizes?: string };
 
@@ -13,7 +14,7 @@ export function ImageSlot({ photo, className = "", sizes = "100vw" }: Props) {
           fill
           sizes={sizes}
           draggable={false}
-          style={{ objectPosition: photo.position }}
+          style={photoStyle(photo)}
           className="object-cover"
         />
       ) : (

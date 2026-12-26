@@ -202,7 +202,7 @@ export function GalleryCarousel({ photos, labelledBy }: { photos: Photo[]; label
                 <figure className="relative size-full will-change-transform">
                   <ImageSlot
                     photo={photo}
-                    sizes="(min-width: 768px) 42vw, 140vw"
+                    sizes="(min-width: 768px) 42vw, 110vw"
                     className="pantulan size-full rounded"
                   />
                   {photo.src && (

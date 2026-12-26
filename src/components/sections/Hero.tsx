@@ -2,11 +2,13 @@ import Image from "next/image";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { contact, hero, services, site, ui } from "@/data/data";
+import { withBlur } from "@/lib/blur";
 
 const number = new Intl.NumberFormat("id-ID");
 const formatTime = (time: string) => time.replace(":", ".");
 
-export function Hero() {
+export async function Hero() {
+  const { blur } = await withBlur(hero.image);
   const prices = services.filter((service) => service.name && service.price !== null).slice(0, 2);
   const facts = [
     ...prices.map(({ name, price }) => ({ label: name, value: `Rp${number.format(price ?? 0)}` })),
@@ -27,10 +29,11 @@ export function Hero() {
             src={hero.image.src}
             alt={hero.image.alt}
             fill
-            sizes="(min-width: 1024px) 120vw, 160vw"
+            sizes="(min-width: 1024px) 100vw, 160vw"
+            style={{ backgroundImage: blur && `url("${blur}")` }}
             loading="eager"
             fetchPriority="high"
-            className={`object-cover object-[52%_0%] ${hero.flipImage ? "-scale-x-100 lg:object-[100%_12%]" : "lg:object-[0%_22%]"}`}
+            className={`bg-cover bg-[position:52%_0%] object-cover object-[52%_0%] ${hero.flipImage ? "-scale-x-100 lg:bg-[position:100%_12%] lg:object-[100%_12%]" : "lg:bg-[position:0%_22%] lg:object-[0%_22%]"}`}
           />
         </div>
       )}

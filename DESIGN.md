@@ -20,8 +20,8 @@ Diukur dari file logo.
 | marun-tua | #4A0D1D | hover tombol marun |
 | hitam | #0B090A | latar halaman, teks di atas perak |
 | pelat | #1A1617 | bingkai plang, wadah gambar |
-| kaca | #2F292A, 65% | navbar melayang |
-| perak | #C9C6C7 | petak kedua, garis |
+| kaca | #2F292A, 80% | navbar melayang |
+| perak | #C9C6C7 | petak kedua, garis, latar Lokasi |
 | putih | #F5F2F2 | teks |
 
 ## Huruf
@@ -35,6 +35,9 @@ Diukur dari file logo.
 - Petak dan foto: bidang solid, sudut 4px.
 - Kontrol (navbar, tombol): kapsul, supaya terbaca sebagai sesuatu yang bisa ditekan.
 - Kaca hanya di navbar melayang.
+- Irama warna latar: foto gelap, marun, hitam, marun tua, perak, hitam. Bagian yang berdampingan tidak boleh sewarna.
+- Jahitan wajik hanya di bagian marun, diambil dari sandaran kursi di foto hero.
+- Garis tiang barber membuka tiap bagian marun, tidak dipakai di tempat lain.
 - Lengkung plang dipakai sekali, sebagai panggung alat 3D. Tanpa bayangan lembut.
 
 ## Susunan
@@ -60,6 +63,7 @@ Diukur dari file logo.
 | Garis menu masuk dari kiri, keluar ke kanan | menandai menu yang disorot |
 | Menu HP turun halus dari navbar, dua garis tak sama panjang berubah jadi silang | menunjukkan asal menu dan cara menutupnya |
 | Klik menu bergulir halus | menunjukkan arah dan letak bagian yang dituju |
+| Garis tiang barber bergeser saat digulir | menandai masuk ke bagian marun |
 | Parallax di Tentang | memberi kedalaman pada foto |
 
 Tidak ada animasi berulang tanpa henti dan tidak ada scroll yang ditahan. Reduced motion mematikan semuanya dan mengganti alat 3D dengan foto.

@@ -9,8 +9,8 @@ export function Location() {
   const { address, hours } = contact;
 
   return (
-    <section id="location" className="overflow-clip">
-      <div className="wadah grid gap-10 pt-10 pb-20 lg:grid-cols-[5fr_7fr] lg:items-center lg:pt-0 lg:pb-24">
+    <section id="location" className="bidang-terang -scroll-mt-[5.5rem] overflow-clip bg-perak">
+      <div className="wadah grid gap-10 pt-[6.5rem] pb-20 lg:grid-cols-[5fr_7fr] lg:items-center lg:pt-[5.5rem] lg:pb-20">
         <div data-masuk>
           <h2 data-judul className="font-display text-5xl leading-none lg:text-[clamp(3rem,4.8vw,4.75rem)]">{ui.locationTitle}</h2>
           <address className="mt-6 text-xl leading-relaxed not-italic">
@@ -30,7 +30,7 @@ export function Location() {
                 {ui.mapsButton}
               </ButtonLink>
             )}
-            <WhatsAppButton variant="terang" />
+            <WhatsAppButton variant="hitam" />
             {contact.instagram && (
               <ButtonLink href={contact.instagram} variant="garis">
                 {ui.instagramButton}
@@ -39,7 +39,7 @@ export function Location() {
           </div>
         </div>
         {contact.mapsEmbed && (
-          <div data-buka className="relative h-[24rem] overflow-hidden rounded bg-pelat sm:h-[28rem] lg:h-[clamp(24rem,72svh,38rem)]">
+          <div data-buka className="relative h-[24rem] overflow-hidden rounded bg-pelat text-putih sm:h-[28rem] lg:h-[clamp(24rem,72svh,38rem)]">
             <MapFrame src={contact.mapsEmbed} title={`${ui.mapTitle} ${site.name}`} />
           </div>
         )}
